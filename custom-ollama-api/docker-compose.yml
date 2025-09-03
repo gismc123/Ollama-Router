@@ -1,0 +1,20 @@
+services:
+  open-webui:
+    container_name: custom-open-webui
+    image: ghcr.io/open-webui/open-webui:main
+    ports:
+      - "3000:8080"
+    volumes:
+      - ./webui:/app/backend/data
+    environment:
+      - OPENAI_API_BASE_URL=http://api-router:1017
+    depends_on:
+      - api-router
+
+  api-router:
+    container_name: custom-router-api
+    build: .
+    ports:
+      - "1017:1017"
+    environment:
+      - OLLAMA_HOST=http://host.docker.internal:11434
